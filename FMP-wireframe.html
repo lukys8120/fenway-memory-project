@@ -54,8 +54,10 @@
   /* type */
   .H { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; font-weight: 500; margin: 0 0 10px; }
   .T { font-size: 14px; line-height: 1.7; color: var(--mute); margin: 0 0 10px; max-width: 62ch; }
-  .fl { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); margin-right: 16px; cursor: pointer; }
+  .fl { display: inline-block; white-space: nowrap; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); margin: 0 16px 8px 0; cursor: pointer; }
   .fl.on { color: var(--ink); border-bottom: 1px solid var(--g); }
+  .fl-g { color: var(--gd); }
+  .fl-g:hover, .fl-g.on { border-bottom: 1px solid var(--g); }
   .lk { color: var(--gd); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; border-bottom: 1px solid var(--g); padding-bottom: 1px; }
   .crumb { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); margin-bottom: 16px; }
   .crumb span { cursor: pointer; }
@@ -91,10 +93,18 @@
   .g4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 16px; }
   .g4s { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
 
-  /* map */
-  .map { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; align-items: end; }
-  .cell { background: var(--ph); cursor: pointer; }
-  .cell:hover { background: var(--g); }
+  /* static map with numbered pins (not clickable) + key */
+  .smap { position: relative; height: 400px; background: var(--ph); overflow: hidden; }
+  .smap svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .smap-lbl { position: absolute; left: 12px; bottom: 10px; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #a3a39e; }
+  .area-lbl { position: absolute; top: 12px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); }
+  .pin, .kn { width: 24px; height: 24px; border-radius: 50%; background: var(--g); color: #fff; font-size: 11px; font-weight: 500; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .pin { position: absolute; transform: translate(-50%, -50%); border: 2px solid #fff; box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+  .key { display: flex; gap: 12px; align-items: flex-start; padding: 11px 0; border-top: 1px solid var(--line); cursor: pointer; }
+  .key:hover .kt { color: var(--gd); }
+  .kt { font-size: 13px; letter-spacing: .05em; text-transform: uppercase; }
+  .ks { font-size: 13px; line-height: 1.5; color: var(--mute); margin-top: 3px; }
+  .key .arr { margin-left: auto; color: var(--g); }
 
   /* data row */
   .nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
@@ -110,12 +120,21 @@
   .tl-dot { position: absolute; left: -25px; width: 9px; height: 9px; border-radius: 50%; background: var(--g); }
   .tl-year { font-size: 24px; }
   .tl-title { font-size: 14px; letter-spacing: .04em; text-transform: uppercase; }
+  .ov { padding: 18px 0 22px; margin-bottom: 18px; border-bottom: 1px solid var(--line); }
 
   /* events list */
   .ev { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--line); }
   .ev-d { font-size: 15px; letter-spacing: .06em; color: var(--gd); }
   .ev-t { font-size: 15px; text-transform: uppercase; letter-spacing: .04em; }
   .ev-s { font-size: 13px; color: var(--mute); margin-top: 3px; }
+
+  /* ephemera: scrapbook grid (masonry via CSS columns) + item details */
+  .sb { column-count: 4; column-gap: 16px; }
+  .sb-i { break-inside: avoid; margin-bottom: 20px; cursor: pointer; }
+  .sb-i:hover .ph { background: var(--ph-hover); }
+  .det { display: flex; justify-content: space-between; gap: 16px; font-size: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .det span:first-child { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--mute); padding-top: 2px; }
+  .det span:last-child { text-align: right; }
 
   /* people */
   .pname { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; margin-top: 10px; }
@@ -133,11 +152,15 @@
     .hdr, .menu, .ftr, .note { padding-left: 16px; padding-right: 16px; }
     .g2, .g2e, .g2p, .g3 { grid-template-columns: minmax(0, 1fr); gap: 22px; }
     .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sb { column-count: 2; column-gap: 12px; }
     .nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .tl { grid-template-columns: 70px minmax(0, 1fr); }
     .tl .ph { display: none; }
     .title { font-size: 26px; }
     .mi { font-size: 22px; }
+    .smap { height: 260px; }
+    .pin { width: 20px; height: 20px; font-size: 10px; }
+    .area-lbl { font-size: 9px; }
   }
 </style>
 </head>
@@ -152,10 +175,10 @@
   </header>
   <nav class="menu" id="menu">
     <div id="mlist"></div>
-    <div class="msub"><span class="fl">About and team</span><span class="fl">Contact</span><span class="fl">Share your story</span><span class="fl">bitsandflow.com</span></div>
+    <div class="msub"><span class="fl fl-g" onclick="show('support')">Support us</span><span class="fl">Contact</span><span class="fl">Share your story</span><span class="fl">bitsandflow.com</span></div>
   </nav>
   <main id="pg"></main>
-  <footer class="ftr"><span>Fenway Memory Project · a bitsandflow project</span><span>Contact · Instagram · Vimeo</span></footer>
+  <footer class="ftr"><span>Fenway Memory Project · a bitsandflow project</span><span>Support us · Contact · Instagram · Vimeo</span></footer>
 </div>
 <p class="note" id="note"></p>
 
@@ -171,9 +194,21 @@
   const quote = (q, a) => '<div class="q"><div class="q-mark">&ldquo;</div><div><div class="q-text">' + q + '</div><div class="meta" style="margin-top:6px">— ' + a + '</div></div></div>';
   const crumb = (p, k, t) => '<div class="crumb"><span ' + go(k) + '>' + p + '</span> / ' + t + '</div>';
 
+  // Places: areas, each with numbered pins [number, x %, y %] on the static map image.
+  const AREAS = [
+    { name: 'Area A', lbl: 2, places: [[1, 18, 30], [2, 32, 55], [3, 24, 80]] },
+    { name: 'Area B', lbl: 40, places: [[4, 46, 28], [5, 58, 62], [6, 54, 16]] },
+    { name: 'Area C', lbl: 70, places: [[7, 77, 40], [8, 88, 72]] }
+  ];
+
+  // Issues sections (Ghost theme tags). An event can belong to more than one.
+  const THEMES = { all: 'All', housing: 'Housing', development: 'Development', community: 'Community' };
+  const MOMENTS = [['1900s', ['development']], ['1930s', ['community']], ['1960s', ['housing', 'development']], ['1980s', ['housing', 'community']], ['2000s', ['development', 'housing']]];
+  let issueTheme = 'all';
+
   const PAGES = {
     home: {
-      note: 'One custom homepage template. Mission first, a big image, an offset story block with a pull quote, then three doors into the site.',
+      note: 'One custom homepage template. Mission first, a big image, an offset story block with a pull quote, then four doors into the site.',
       html: () => `
         <div class="H">Our mission</div>
         ${T('Mission statement goes here: one or two sentences on why the project exists, whose stories it keeps, and who it is for.')}
@@ -181,13 +216,13 @@
           <div class="ph" style="height:300px"><span style="position:absolute;left:12px;bottom:10px">hero image or video</span><div class="play-big">${ICON_PLAY_BIG}</div></div>
           <div>
             <div class="H">The project</div>
-            ${T('Short overview: oral histories, photographs and records of the Fenway, gathered with residents and organized by place, by moment, and by person.')}
+            ${T('Short overview: oral histories, photographs and records of the Fenway, gathered with residents and organized by place, by moment, by person, and in a scrapbook of things people kept.')}
             ${quote('A line from one of the interviews goes here', 'Resident, interview 2025')}
           </div>
         </div>
         <div class="H" style="margin-top:44px">Explore</div>
-        <div class="g3">
-          ${[['places','Places','The neighborhood, block by block'],['issues','Issues','What happened, and when'],['people','People','The voices of the Fenway']].map(([k,t,s]) =>
+        <div class="g4">
+          ${[['places','Places','The neighborhood, place by place'],['issues','Issues','What happened, and when'],['people','People','The voices of the Fenway'],['ephemera','Ephemera','The digital scrapbook']].map(([k,t,s]) =>
             '<div class="ar" ' + go(k) + '>' + ph(160) + '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-top:10px"><span class="H" style="margin:0">' + t + '</span><span style="color:var(--g)">&rarr;</span></div>' + T(s) + '</div>').join('')}
         </div>
         <div class="g2e rule" style="margin-top:34px">
@@ -209,23 +244,44 @@
         </div>`
     },
     places: {
-      note: 'Ghost has no maps: this is a free mapping library (e.g. Leaflet) plus census boundary files inside a theme page. Each shape links to a place profile. v1 fallback: the List view.',
+      note: 'Not interactive yet: the map is one image with numbered pins on it, and the pins are not clickable. The numbered key below carries the summaries and the links, grouped by area. Each key entry is a place post (its excerpt is the summary). The interactive map comes later.',
       html: () => {
-        let cells = '';
-        for (let i = 0; i < 36; i++) cells += '<div class="cell" style="height:' + (34 + (i * 11) % 34) + 'px" ' + go('place') + ' title="Open profile"></div>';
+        const pins = AREAS.flatMap(a => a.places.map(([n, x, y]) =>
+          '<div class="pin" style="left:' + x + '%;top:' + y + '%">' + n + '</div>')).join('');
+        const areaLbls = AREAS.map(a => '<div class="area-lbl" style="left:' + a.lbl + '%">' + a.name + '</div>').join('');
+        const key = AREAS.map(a =>
+          '<div><div class="H">' + a.name + '</div>' + T('Area summary: one or two sentences on this part of the Fenway and what connects the places in it.') +
+          a.places.map(([n]) =>
+            '<div class="key" ' + go('place') + '><span class="kn">' + n + '</span><div><div class="kt">Place name</div><div class="ks">One-line summary of this place and why it matters.</div></div><span class="arr">&rarr;</span></div>').join('') +
+          '</div>').join('');
         return `
           <div class="H">Places</div>
-          ${T('Explore the Fenway block by block. Select an area to open its story, its numbers and the buildings standing there today.')}
-          <div style="margin:14px 0 18px"><span class="fl on">Map</span><span class="fl">List</span></div>
-          <div class="map">${cells}</div>
-          <div class="meta" style="margin-top:12px">Select a block to open its profile</div>`;
+          ${T('The Fenway, place by place. Find a number on the map, then read its story below.')}
+          <div class="smap" style="margin-top:18px">
+            <svg viewBox="0 0 1000 400" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M520 260 C 560 200, 660 210, 700 250 S 760 340, 690 360 S 540 330, 520 260 Z" fill="#e3efe3"/>
+              <g fill="none" stroke="#d9d9d4" stroke-width="3" vector-effect="non-scaling-stroke">
+                <path d="M0 110 L1000 90"/><path d="M0 230 L480 240 L1000 200"/><path d="M0 330 L1000 360"/>
+                <path d="M150 0 L170 400"/><path d="M300 0 L330 400"/><path d="M470 0 L430 400"/><path d="M820 0 L860 400"/>
+              </g>
+              <g stroke="#bdbdb7" stroke-width="1.5" stroke-dasharray="6 6" vector-effect="non-scaling-stroke">
+                <path d="M380 0 L380 400"/><path d="M680 0 L680 400"/>
+              </g>
+            </svg>
+            ${areaLbls}
+            ${pins}
+            <span class="smap-lbl">Static map image</span>
+          </div>
+          <div class="meta" style="margin-top:10px">Numbers on the map match the list below</div>
+          <div class="g3 rule-ink" style="margin-top:28px;padding-top:18px">${key}</div>`;
       }
     },
     place: {
       note: 'A Ghost post tagged "place". Image left, story right; the numbers sit in a quiet row with thin rules. Clip only if it is mainly about this location. Data is typed by hand or read from one data file.',
       html: () => `
-        ${crumb('Places', 'places', 'Block group A')}
-        <h1 class="title">Block group A</h1>
+        ${crumb('Places', 'places', 'Area A')}
+        <h1 class="title" style="margin-bottom:6px">Place name</h1>
+        <div class="meta" style="margin-bottom:20px;display:flex;align-items:center;gap:8px"><span class="kn" style="width:20px;height:20px;font-size:10px">1</span>Area A</div>
         <div class="g2">
           ${ph(280, 'then and now photo')}
           <div>
@@ -242,15 +298,36 @@
         <div style="margin-top:24px;display:flex;gap:20px;flex-wrap:wrap"><span class="lk" ${go('person')}>Person from here</span><span class="lk" ${go('event')}>What happened here</span></div>`
     },
     issues: {
-      note: 'A theme page that lists every "issue" post in date order (safe method: start each title with the year and sort by title). The thin line and dots are the only green.',
-      html: () => `
+      note: () => issueTheme === 'all'
+        ? 'A theme page that lists every "issue" post in date order (safe method: start each title with the year and sort by title). Click a section (Housing, Development, Community) to see its overview. The thin line and dots are the only green.'
+        : 'Section view. Each section is a Ghost tag, and the overview is that tag\'s Description, written in Ghost admin under Tags → ' + THEMES[issueTheme] + ' (plain text, up to 500 characters). For a longer overview with images or a clip, use one Ghost page per section that the theme pulls in here. The timeline below only shows events tagged ' + THEMES[issueTheme] + '.',
+      html: () => {
+        const t = issueTheme;
+        const items = MOMENTS.filter(([, th]) => t === 'all' || th.includes(t));
+        const filters = Object.entries(THEMES).map(([k, n]) =>
+          '<span class="fl' + (k === t ? ' on' : '') + '" onclick="setTheme(\'' + k + '\')">' + n + '</span>').join('');
+        const overview = t === 'all' ? '' : `
+          <div class="ov g2p rule-ink">
+            <div>
+              <div class="title" style="margin-bottom:6px">${THEMES[t]}</div>
+              <div class="meta">${items.length} moments · ${items[0][0]}–${items[items.length - 1][0]}</div>
+            </div>
+            <div>
+              <div class="H">Overview</div>
+              ${T('Overview of ' + THEMES[t].toLowerCase() + ' in the Fenway: two to four sentences on what this section covers, why it matters to the neighborhood, and what to look for in the moments below.')}
+            </div>
+          </div>`;
+        return `
         <div class="H">Issues</div>
         ${T('What happened to the neighborhood, in order. Scroll through the decades and open any moment to read its story.')}
-        <div style="margin:14px 0 20px"><span class="fl on">All</span><span class="fl">Housing</span><span class="fl">Development</span><span class="fl">Community</span></div>
+        <div style="margin:14px 0 20px">${filters}</div>
+        ${overview}
         <div class="tl-wrap"><div class="tl-line"></div>
-          ${['1900s','1930s','1960s','1980s','2000s'].map(y =>
-            '<div class="tl" ' + go('event') + '><div class="tl-dot"></div><div class="tl-year">' + y + '</div>' + ph(70, '') + '<div><div class="tl-title">Event title</div>' + T('One line on what happened.') + '</div></div>').join('')}
-        </div>`
+          ${items.map(([y, th]) =>
+            '<div class="tl" ' + go('event') + '><div class="tl-dot"></div><div class="tl-year">' + y + '</div>' + ph(70, '') +
+            '<div><div class="tl-title">Event title</div><div class="meta" style="margin:4px 0 6px">' + th.map(x => THEMES[x]).join(' · ') + '</div>' + T('One line on what happened.') + '</div></div>').join('')}
+        </div>`;
+      }
     },
     event: {
       note: 'A normal Ghost post with a gallery block. A clip appears only when someone talks mainly about this moment.',
@@ -296,6 +373,47 @@
           </div>
         </div>`
     },
+    ephemera: {
+      note: 'The digital scrapbook. Each scan is a Ghost post tagged "ephemera" plus a type tag (flyer, letter, clipping…). The theme lays them out as a loose grid of different sizes. Scans are uploaded straight into Ghost as images; masters stay in the shared drive.',
+      html: () => `
+        <div class="H">Ephemera</div>
+        ${T('A digital scrapbook of the Fenway: flyers, posters, tickets, letters, clippings and snapshots, scanned and shared by the people who kept them.')}
+        <div style="margin:14px 0 20px"><span class="fl on">All</span><span class="fl">Flyers and posters</span><span class="fl">Letters</span><span class="fl">Clippings</span><span class="fl">Photos</span><span class="fl">Tickets and programs</span></div>
+        <div class="sb">
+          ${[[220,'Flyer','1970s'],[150,'Ticket','1960s'],[260,'Letter','1950s'],[180,'Clipping','1980s'],[200,'Photo','1970s'],[140,'Program','1990s'],[240,'Poster','1980s'],[170,'Clipping','1960s'],[210,'Photo','2000s'],[160,'Flyer','1990s']].map(([h, t, d]) =>
+            '<div class="sb-i" ' + go('item') + '>' + ph(h, 'scan') + '<div class="meta" style="margin-top:8px">' + t + ' · ' + d + '</div><div class="pname" style="margin-top:3px">Item title</div></div>').join('')}
+        </div>
+        <div class="g2e rule-ink" style="margin-top:24px;padding-top:18px;align-items:center">
+          <div>
+            <div class="H">Have something to add?</div>
+            ${T('Old flyers, photos or letters from the Fenway? We can scan them and give them straight back.')}
+          </div>
+          <div><span class="lk" ${go('support')}>Share your story</span></div>
+        </div>`
+    },
+    item: {
+      note: 'One Ghost post per item: the scan as an image block (a gallery block for several pages, or a PDF file block), a short description, and a details list. Tags connect it to places, people and events, so it can also show up on those pages.',
+      html: () => `
+        ${crumb('Ephemera', 'ephemera', 'Flyer')}
+        <h1 class="title" style="margin-bottom:6px">Item title</h1>
+        <div class="meta" style="margin-bottom:20px">Flyer · 1970s</div>
+        <div class="g2p" style="align-items:start">
+          <div>
+            ${ph(420, 'scan (click to view full size)')}
+            <div class="g4s" style="margin-top:10px">${['front', 'back'].map(x => ph(70, x)).join('')}</div>
+          </div>
+          <div>
+            <div class="H">About this item</div>
+            ${T('What it is, where it came from, and what it tells us about the Fenway at the time.')}
+            ${T('Text on the item: a short transcription of what it says, so it can be read by everyone and found by search.')}
+            <div class="rule-ink" style="margin-top:16px">
+              ${[['Type','Flyer'],['Date','circa 1970s'],['From the collection of','Name or organization'],['Credit','Scan by FMP, shared with permission']].map(([k, v]) =>
+                '<div class="det"><span>' + k + '</span><span>' + v + '</span></div>').join('')}
+            </div>
+            <div style="margin-top:20px;display:flex;gap:20px;flex-wrap:wrap"><span class="lk" ${go('place')}>Where</span><span class="lk" ${go('person')}>Who</span><span class="lk" ${go('event')}>What happened</span></div>
+          </div>
+        </div>`
+    },
     events: {
       note: 'Decided: one Ghost page on the FMP site, a plain list a volunteer updates by hand.',
       html: () => `
@@ -321,11 +439,39 @@
           ${['Volunteer','Share your story','Newsletter'].map(x => '<div><div class="H">' + x + '</div>' + T('One line on how to take part.') + '</div>').join('')}
         </div>
         <div class="meta" style="margin-top:24px">Nonprofit / EIN line</div>`
+    },
+    about: {
+      note: 'Proposal: About and team moves into the main menu and Support us moves to the smaller links. About is then its own static Ghost page; the homepage keeps only a short mission line.',
+      html: () => `
+        <div class="g2" style="align-items:start">
+          <div>
+            <div class="H">About the project</div>
+            ${T('The longer story: how the project started, why the Fenway, how the interviews were gathered, and what the archive is for.')}
+            ${T('A second paragraph on how the material is organized (by place, by moment, by person) and how people can take part.')}
+          </div>
+          ${ph(260)}
+        </div>
+        <div class="H" style="margin-top:40px">Team</div>
+        <div class="g4 rule-ink" style="padding-top:18px">
+          ${['Project lead','Interviews','Research and data','Website'].map(r =>
+            '<div>' + ph(120, '') + '<div class="pname">Name</div><div class="pmeta">' + r + '</div></div>').join('')}
+        </div>
+        <div class="g2e rule" style="margin-top:34px;padding-top:18px">
+          <div>
+            <div class="H">Partners</div>
+            ${T('bitsandflow, plus any community partners and funders.')}
+          </div>
+          <div>
+            <div class="H">Get involved</div>
+            <div style="display:flex;gap:20px;flex-wrap:wrap"><span class="lk" ${go('support')}>Support us</span><span class="lk">Share your story</span></div>
+          </div>
+        </div>`
     }
   };
 
-  const MENU = [['home','Home'],['places','Places'],['issues','Issues'],['people','People'],['events','Events'],['support','Support us']];
-  const PARENT = { place: 'places', event: 'issues', person: 'people' };
+  const MENU = [['home','Home'],['places','Places'],['issues','Issues'],['people','People'],['ephemera','Ephemera'],['events','Events'],['about','About and team']];
+  const LABEL = { support: 'Support us' };
+  const PARENT = { place: 'places', event: 'issues', person: 'people', item: 'ephemera' };
   const $ = id => document.getElementById(id);
   const mlist = $('mlist'), menu = $('menu'), burger = $('burger'), note = $('note');
   let current = 'home';
@@ -345,15 +491,24 @@
     burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     note.innerHTML = '<b>Wireframe note:</b> ' + (open
       ? 'The three lines turn into an X. Menu links are edited in Ghost admin under Settings → Navigation; the toggle is a small piece of theme code.'
-      : PAGES[current].note);
+      : (typeof PAGES[current].note === 'function' ? PAGES[current].note() : PAGES[current].note));
+  }
+
+  function setTheme(t) {
+    issueTheme = t;
+    $('pg').innerHTML = PAGES.issues.html();
+    setMenu(false);
   }
 
   function show(k) {
+    if (k === 'issues' && current !== 'event') issueTheme = 'all';
     current = k;
     $('pg').innerHTML = PAGES[k].html();
     const section = PARENT[k] || k;
     [...mlist.children].forEach(d => d.classList.toggle('on', d.dataset.k === section));
-    $('cur').textContent = section === 'home' ? '' : MENU.find(m => m[0] === section)[1];
+    document.querySelector('.fl-g').classList.toggle('on', section === 'support');
+    const m = MENU.find(m => m[0] === section);
+    $('cur').textContent = section === 'home' ? '' : (m ? m[1] : LABEL[section]);
     setMenu(false);
     window.scrollTo(0, 0);
   }

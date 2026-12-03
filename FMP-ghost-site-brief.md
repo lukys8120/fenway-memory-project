@@ -121,7 +121,7 @@ Ghost(Pro) caps the size of **each uploaded file** by plan: **Starter 5 MB, Publ
 
 ### Features
 12. **Homepage priority:** armchair visitors or people walking the neighborhood?
-13. Is a **map** in v1? If so, what kind: a simple pinned map, or something interactive? (The project's data work may feed into this later.)
+13. Is a **map** in v1? If so, what kind: a simple pinned map, or something interactive? (The project's data work may feed into this later.) *Current direction: a static map image with numbered, non-clickable pins and a key grouped by area. Interactive later. See the structure file.*
 14. Is **"Share Your Story"** in v1? Is it a simple form or a moderated upload?
 15. Do **donations and merch** live on FMP, on bitsandflow, or both? Stripe or Odoo? Is the org a 501(c)(3) or fiscally sponsored? (Needed for Stripe setup.)
 16. Is a **newsletter signup** wanted?
@@ -169,7 +169,7 @@ Ghost has no built-in "unlisted" switch, but two setups give the same result:
 When the AR tour is ready, removing the tag (or adding a public "Walking tour" tag) makes those stops appear everywhere. The URLs don't change, so printed QR codes keep working.
 
 ### FMP sitemap
-**Moved to [`FMP-site-structure.md`](FMP-site-structure.md).** The structure is now Home · Places (map) · Issues (timeline) · People (book) · Events · Support, behind a three-line menu button, and that file has page-by-page layouts, the feasibility table and open decisions.
+**Moved to [`FMP-site-structure.md`](FMP-site-structure.md).** The structure is now Home · Places (map) · Issues (timeline) · People (book) · Ephemera (scrapbook) · Events · About · Support, behind a three-line menu button, and that file has page-by-page layouts, the feasibility table and open decisions.
 
 ### Suggested agenda for a 3-hour working session
 1. **15 min.** One site or two. What v1 means.

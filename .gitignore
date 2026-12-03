@@ -33,3 +33,8 @@ media-raw/
 *.aiff
 *.mov
 *.mp4
+
+# Ephemera scans: masters and uncleared scans stay in the shared drive
+scans-raw/
+*.tif
+*.tiff
