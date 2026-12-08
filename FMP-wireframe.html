@@ -208,7 +208,7 @@
 
   const PAGES = {
     home: {
-      note: 'One custom homepage template. Mission first, a big image, an offset story block with a pull quote, then four doors into the site.',
+      note: 'One homepage template, but no text in the code: the image, mission and overview come from a Ghost page called Homepage, the four doors from the section pages, the featured voice from the person marked Featured, and the next event from the Events page excerpt.',
       html: () => `
         <div class="H">Our mission</div>
         ${T('Mission statement goes here: one or two sentences on why the project exists, whose stories it keeps, and who it is for.')}
@@ -244,7 +244,7 @@
         </div>`
     },
     places: {
-      note: 'Not interactive yet: the map is one image with numbered pins on it, and the pins are not clickable. The numbered key below carries the summaries and the links, grouped by area. Each key entry is a place post (its excerpt is the summary). The interactive map comes later.',
+      note: 'Not interactive yet: the map is one image with numbered pins on it, and the pins are not clickable. The numbered key below carries the summaries and the links, grouped by area. Each key entry is a post tagged Place; its area tag (e.g. Area A) puts it in a column, whose heading and summary are the name and description of that tag. Number from its #pin tag, summary from its excerpt. The map image is the feature image of the Places page, swapped in the editor. The interactive map comes later.',
       html: () => {
         const pins = AREAS.flatMap(a => a.places.map(([n, x, y]) =>
           '<div class="pin" style="left:' + x + '%;top:' + y + '%">' + n + '</div>')).join('');
@@ -277,7 +277,7 @@
       }
     },
     place: {
-      note: 'A Ghost post tagged "place". Image left, story right; the numbers sit in a quiet row with thin rules. Clip only if it is mainly about this location. Data is typed by hand or read from one data file.',
+      note: 'A Ghost post tagged "place". Image left, story right; the numbers sit in a quiet row with thin rules. Clip only if it is mainly about this location. The numbers row is the "By the numbers" snippet, filled in in the Ghost editor.',
       html: () => `
         ${crumb('Places', 'places', 'Area A')}
         <h1 class="title" style="margin-bottom:6px">Place name</h1>
@@ -346,7 +346,7 @@
         </div>`
     },
     people: {
-      note: 'A theme grid of every "person" post, like a yearbook. The small green headphones mark people who have interview clips.',
+      note: 'A theme grid of every "person" post, like a yearbook. The small green headphones mark people who have interview clips (internal tag #has-clips).',
       html: () => `
         <div class="H">People</div>
         ${T('Residents, organizers, artists and business owners who shaped the Fenway.')}
@@ -415,7 +415,7 @@
         </div>`
     },
     events: {
-      note: 'Decided: one Ghost page on the FMP site, a plain list a volunteer updates by hand.',
+      note: 'Decided: one Ghost page on the FMP site, a plain list a volunteer updates by hand. Its excerpt is the next event line on the homepage.',
       html: () => `
         <div class="H">Events</div>
         ${T('Walks, workshops and screenings. Updated as new events are added.')}

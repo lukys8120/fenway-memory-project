@@ -37,7 +37,7 @@
 
 ### Where it conflicts or is still open
 - **Payments.** The `.md` spec and PDF say Stripe only. The Odoo email describes Odoo ERP plus n8n automations. These are very different amounts of work.
-- **Theme approach.** The threads offer three starting points: customize an official theme (Dawn, Casper or Source), start from Ghost's **Starter theme** (a bare developer template on GitHub), or build from scratch. The AI tool each thread happened to name (Kimi, Claude, Codex) doesn't matter. Any of them, including Claude Code, can work from any starting point. **Leaning:** Starter theme + Claude Code. It's a clean, Ghost-compatible base with build, zip and validation commands already set up, and FMP's layout isn't a standard blog anyway.
+- **Theme approach (decided 12/8/2026).** Start from a **fork of Ghost's official Source theme** and customize it with an AI coding agent (Claude Code). Advice passed on by the project lead from a Ghost expert: starting from an existing theme is faster than asking an agent to build one from blank. Ghost's **Starter theme** (the bare developer template) hasn't been updated for most Ghost 6.x features, while **Source** has. Source is Ghost's default theme, MIT-licensed (free to fork and change) and actively maintained.
 - **Catalog.** The ChatGPT thread asks whether **Omeka S**, a dedicated archive/catalog tool, should sit next to Ghost.
 - **Which doc is which site.** The `.md` spec (Events / Journal / Installations / tickets) reads like **bitsandflow**. The PDF blueprint (stories / podcasts / clips) reads like **FMP**.
 - **Placeholder content.** The PDF's taxonomy is generic ("North End, Downtown, East Ward", "Immigration, Labor…"). None of it is Fenway-specific yet.
@@ -78,7 +78,7 @@
 
 **Bottom line:** if FMP needs a custom layout (and it does), plan on **Publisher** at minimum. Two separate sites would mean **two subscriptions**.
 
-> **Name clash:** the **Starter *theme*** (a free developer template) has nothing to do with the **Starter *plan*** ($18/mo hosting). Anything built from the Starter theme counts as a custom theme, so it needs Publisher or above, or self-hosting.
+> **Name clash:** the **Starter *theme*** (a free developer template) has nothing to do with the **Starter *plan*** ($18/mo hosting). Any changed theme, including our fork of Source, counts as a custom theme, so it needs Publisher or above, or self-hosting.
 
 ### What lives in Ghost vs. what gets embedded
 Ghost(Pro) caps the size of **each uploaded file** by plan: **Starter 5 MB, Publisher 100 MB, Business 250 MB**. There's no cap on the number of files.
@@ -129,7 +129,7 @@ Ghost(Pro) caps the size of **each uploaded file** by plan: **Starter 5 MB, Publ
 
 ### Design
 18. Besides the poster hues, are there **fonts** or a style guide? Any other reference sites, liked or disliked?
-19. **Build approach:** customize an official theme (Source/Dawn) or build a custom theme?
+19. **Build approach:** customize an official theme (Source/Dawn) or build a custom theme? *Answered: fork Source (see §1).*
 
 ### Information still missing
 - A real inventory of the media.
@@ -165,6 +165,7 @@ Ghost has no built-in "unlisted" switch, but two setups give the same result:
 |---|---|---|---|
 | **Draft + preview link** | Leave the post as a draft and share its preview link (`/p/…`). Opening it needs no login | Showing the project lead or the team a page in progress | Not a real public URL, so don't print it on a QR sign |
 | **Published + hidden tag** | Publish the post with an internal tag such as `#ar-tour`. The theme leaves anything with that tag out of the homepage, browse pages and menus. Its URL still works | Tour stops that need a permanent URL now (e.g. a test QR sign) before the tour launches | Still in the sitemap, so search engines can find it. Ghost's built-in search may list it. Add a "noindex" tag to the post to stay out of search engines. Test that the direct URL still loads |
+| **Private site mode** (whole site) | Settings → General → *Make this site private*, with one shared password. Every page shows a password screen, and search engines are kept out | Building the site with real content before launch, so the team can review everything on the real site | All or nothing: the whole site is hidden. Uploaded files may still be reachable by their direct address, so the consent rule still applies. Switch it off at launch |
 
 When the AR tour is ready, removing the tag (or adding a public "Walking tour" tag) makes those stops appear everywhere. The URLs don't change, so printed QR codes keep working.
 

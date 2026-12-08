@@ -4,12 +4,16 @@ Planning material for the **Fenway Memory Project (FMP)** website: an oral-histo
 
 **Current focus:** site structure and content. Features like AR, synced transcripts and site search are parked for later.
 
+**Ground rule:** everything on the site is added and updated in the Ghost editor (posts, pages, tags, snippets), so people who aren't technical can run it. See [`MANUAL.md`](MANUAL.md).
+
 ## What's here
 
 | File | What it is |
 |---|---|
 | [`FMP-wireframe.html`](FMP-wireframe.html) | Clickable wireframe of the whole site. Open it in any browser |
-| [`FMP-site-structure.md`](FMP-site-structure.md) | Sitemap, page-by-page layouts, look and feel, what Ghost can and can't do, decisions made and still open |
+| [`FMP-content-by-page.md`](FMP-content-by-page.md) | What content goes on each page: every piece, its type, suggested length, where it goes in Ghost, and who provides it |
+| [`MANUAL.md`](MANUAL.md) | Step-by-step manual for editors: adding people, events, places and scans, snippets, tags, updating pages. No technical knowledge needed |
+| [`FMP-site-structure.md`](FMP-site-structure.md) | Sitemap, page-by-page layouts, look and feel, what Ghost can and can't do, decisions made and still open, and the build plan for the theme |
 | [`FMP-ghost-site-brief.md`](FMP-ghost-site-brief.md) | Background: what the project lead wants, Ghost explained in plain English, hosting and media limits, open questions, clip inventory template |
 | [`ghost-nonprofit-platform-spec.md`](ghost-nonprofit-platform-spec.md) | Reference spec shared by the project lead (10/30/2026). It mostly describes the bitsandflow events/journal site, not FMP |
 
@@ -44,10 +48,13 @@ Look: minimalist and editorial (modeled on the La MaMa archive site), white page
 - [x] Draft sitemap, page layouts and wireframe
 - [ ] Settle the open decisions (see `FMP-site-structure.md` §5)
 - [ ] Collect the content list from the content team (every section, subpage and piece of content)
-- [ ] Add subcategories and more detail on what each piece of content looks like
+- [x] Draft what content goes on each page (`FMP-content-by-page.md`)
+- [x] Draft the editor manual (`MANUAL.md`)
+- [ ] Confirm content lengths and minimums with the content team; add subcategories
+- [ ] Set up the snippets in Ghost and check the manual against the finished site
 - [ ] Build the media and clip inventory
 - [ ] Pick a Ghost plan (Publisher or higher needed for a custom theme) and set up the account
-- [ ] Build the theme (starting from Ghost's official Starter theme)
+- [ ] Build the theme (starting from a fork of Ghost's official [Source](https://github.com/TryGhost/Source) theme)
 
 ## Note on privacy
 
