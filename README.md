@@ -54,6 +54,7 @@ Look: minimalist and editorial (modeled on the La MaMa archive site), white page
 - [ ] Set up the snippets in Ghost and check the manual against the finished site
 - [ ] Build the media and clip inventory
 - [ ] Pick a Ghost plan (Publisher or higher needed for a custom theme) and set up the account
+- [ ] Set up Docker for local theme development (developer only; see `FMP-site-structure.md` §6)
 - [ ] Build the theme (starting from a fork of Ghost's official [Source](https://github.com/TryGhost/Source) theme)
 
 ## Note on privacy

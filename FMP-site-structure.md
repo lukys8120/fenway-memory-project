@@ -501,8 +501,16 @@ This draft sets the top-level structure. The next round adds:
 8. **Test with a volunteer.** Before launch, someone non-technical adds one post of each type using only `MANUAL.md`. Whatever they get stuck on gets fixed in the theme or the manual.
 
 **Order of work:**
-1. Fork Source and run it on a local copy of Ghost (free, on a laptop), so nothing needs the paid plan yet.
+1. Fork Source and run it locally in **Docker** (see below), so nothing needs the paid plan yet.
 2. Port the CSS, header, menu and footer first, so every page picks up the look.
 3. Build the homepage, then one content type at a time: People and Person, Issues and Event, Places, Ephemera.
 4. Validate with `gscan`, then upload the zip to the live Ghost site (needs the Publisher plan or higher) with **private site mode** on: the whole site sits behind one password while the team enters and reviews real content.
 5. **Launch:** switch private site mode off.
+
+**Local development with Docker (to set up, developer only):** a private copy of Ghost on the developer's own laptop for building and testing the theme, without touching the live site. Editors and the content team never need this: they only use Ghost admin (see the ground rule).
+- **Ghost's official Docker image** (`ghost:6` on Docker Hub) in development mode. It uses a simple built-in database, so no separate database server is needed.
+- **A small `docker-compose.yml` in the theme repo** that starts Ghost at `http://localhost:2368` with our theme folder linked in. Edits to the theme show up locally; Source's own `pnpm dev` rebuilds the CSS as you save.
+- **Test content:** a small sample export (a few posts of each type, tags and pages) to import into the local Ghost, so the theme is always tested against the same content. No real interview material in it.
+- **One-command start:** `docker compose up`, noted in the theme repo's README so the setup can be handed over later.
+- **Needs:** Docker Desktop on the developer's laptop (free for education and small organizations).
+- Ghost's own Docker Compose setup ([TryGhost/ghost-docker](https://github.com/TryGhost/ghost-docker)) is meant for running a real server. It's only relevant if the project ever self-hosts instead of using Ghost(Pro).
