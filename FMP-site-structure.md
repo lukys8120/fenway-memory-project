@@ -270,7 +270,7 @@ A Ghost **snippet** is a saved group of blocks that anyone can drop into a post 
 | `FMP · New person` | Bio, interview clips, details | Every new person |
 | `FMP · New item` | About this item, text on the item, extra pages, details | Every new ephemera item |
 | `FMP · By the numbers` | The numbers row (four figures and a source line) | Place profiles |
-| `FMP · Details` | The details list (date, collection, credit, source) | Any post |
+| `FMP · Details` | A "Details" heading and a bulleted list (date, collection, credit, source) | Any post |
 | `FMP · Clip` | An audio block plus a caption line (speaker, year recorded, length) | Any profile |
 
 **How they're made:** the website team builds each snippet once in the Ghost editor and saves it. Editors only ever insert them.
@@ -510,7 +510,7 @@ This draft sets the top-level structure. The next round adds:
 **Local development with Docker (to set up, developer only):** a private copy of Ghost on the developer's own laptop for building and testing the theme, without touching the live site. Editors and the content team never need this: they only use Ghost admin (see the ground rule).
 - **Ghost's official Docker image** (`ghost:6` on Docker Hub) in development mode. It uses a simple built-in database, so no separate database server is needed.
 - **A small `docker-compose.yml` in the theme repo** that starts Ghost at `http://localhost:2368` with our theme folder linked in. Edits to the theme show up locally; Source's own `pnpm dev` rebuilds the CSS as you save.
-- **Test content:** a small sample export (a few posts of each type, tags and pages) to import into the local Ghost, so the theme is always tested against the same content. No real interview material in it.
+- **Test content:** [`dev/sample-content/`](dev/sample-content/) builds an import zip with every post type, all pages and tags, placeholder images and test audio, all invented. Import it into the local Ghost so the theme is always tested against the same, correctly structured content.
 - **One-command start:** `docker compose up`, noted in the theme repo's README so the setup can be handed over later.
 - **Needs:** Docker Desktop on the developer's laptop (free for education and small organizations).
 - Ghost's own Docker Compose setup ([TryGhost/ghost-docker](https://github.com/TryGhost/ghost-docker)) is meant for running a real server. It's only relevant if the project ever self-hosts instead of using Ghost(Pro).

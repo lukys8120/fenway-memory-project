@@ -12,6 +12,8 @@ Planning material for the **Fenway Memory Project (FMP)** website: an oral-histo
 |---|---|
 | [`FMP-wireframe.html`](FMP-wireframe.html) | Clickable wireframe of the whole site. Open it in any browser |
 | [`FMP-content-by-page.md`](FMP-content-by-page.md) | What content goes on each page: every piece, its type, suggested length, where it goes in Ghost, and who provides it |
+| [`PROBLEMS.md`](PROBLEMS.md) | Running log of known problems and limits, how each will be fixed, and their status |
+| [`dev/sample-content/`](dev/sample-content/) | Developer only: a script that builds invented sample content (every post type, pages, tags) to import into a local Ghost for building the theme |
 | [`MANUAL.md`](MANUAL.md) | Step-by-step manual for editors: adding people, events, places and scans, snippets, tags, updating pages. No technical knowledge needed |
 | [`FMP-site-structure.md`](FMP-site-structure.md) | Sitemap, page-by-page layouts, look and feel, what Ghost can and can't do, decisions made and still open, and the build plan for the theme |
 | [`FMP-ghost-site-brief.md`](FMP-ghost-site-brief.md) | Background: what the project lead wants, Ghost explained in plain English, hosting and media limits, open questions, clip inventory template |
@@ -54,7 +56,9 @@ Look: minimalist and editorial (modeled on the La MaMa archive site), white page
 - [ ] Set up the snippets in Ghost and check the manual against the finished site
 - [ ] Build the media and clip inventory
 - [ ] Pick a Ghost plan (Publisher or higher needed for a custom theme) and set up the account
-- [ ] Set up Docker for local theme development (developer only; see `FMP-site-structure.md` §6)
+- [x] Build sample content for development (`dev/sample-content/`)
+- [ ] Set up Docker for local theme development (developer only; see `FMP-site-structure.md` §6), then test the sample import
+- [ ] Work through the open items in `PROBLEMS.md`
 - [ ] Build the theme (starting from a fork of Ghost's official [Source](https://github.com/TryGhost/Source) theme)
 
 ## Note on privacy
