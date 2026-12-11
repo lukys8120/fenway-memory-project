@@ -65,7 +65,8 @@ Look: minimalist and editorial (modeled on the La MaMa archive site), white page
 - [x] Local content folder for sorting real content before it goes into Ghost (not in git), with a `post.md` template per content type (12/11/2026)
 - [x] Theme: homepage as in the wireframe (mission, hero, the project, four doors, featured voice, next event, support), all filled from Ghost content (12/11/2026)
 - [x] Theme: section pages as in the wireframe. Places (map + numbered key by area), Issues (section filters, timeline, section overviews), People (category filters, portrait grid, headphones icon), Ephemera (type filters, scrapbook). All filled from tags; unlisted posts and empty categories left out (12/11/2026)
-- [ ] Theme, next: the single post layouts (place, event, person, item) with "Connected" links, then the Events, About and Support pages
+- [x] Theme: post layouts for places, events, people and ephemera items, each ending with "Connected" (built from link tags), events with Earlier / Later (12/11/2026)
+- [ ] Theme, next: Events, About and Support pages; then real content from the content team
 - [ ] Build the theme (in the private theme repo, starting from Ghost's official [Source](https://github.com/TryGhost/Source) theme)
 
 ## Note on privacy

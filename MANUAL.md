@@ -108,7 +108,7 @@
      5. `#has-clips` if the profile has at least one clip
    - **Post URL:** check it's their name, e.g. `firstname-lastname`.
 6. **Preview**, then **Publish only**.
-7. **Ask an Editor to create the person's link tag** (§9) so other posts can connect to them.
+7. **Ask an Editor to create the person's link tag** (§9), then **add it to this post as its last tag**, so other posts can connect to them.
 
 ---
 
@@ -126,7 +126,7 @@
    - **Excerpt:** one sentence on what happened (shown on the timeline).
    - **Tags,** in this order: `Issue` · its section(s), e.g. `Housing` · its decade, e.g. `1960s` · the places and people involved.
 6. **Preview**, then **Publish only**.
-7. **Ask an Editor to create the event's link tag** (§9).
+7. **Ask an Editor to create the event's link tag** (§9), then **add it to this post as its last tag**.
 
 ---
 
@@ -148,7 +148,7 @@
    - **Pin number:** use the next free number from the master tag list. Never reuse an old number.
 6. **Preview**, then **Publish only**. The place appears in the map key automatically.
 7. **Tell the website team** the new pin number, so they can add the pin to the map image.
-8. **Ask an Editor to create the place's link tag** (§9).
+8. **Ask an Editor to create the place's link tag** (§9), then **add it to this post as its last tag**.
 
 ---
 
@@ -222,7 +222,7 @@ Tags are what sort the site: they put a place in its area, an event in its secti
 - **Description:** for **areas** and **Issues sections**, this is the overview visitors read (up to 500 characters, about 3–4 sentences). For other tags, leave it empty.
 - Add the new tag to the master list.
 
-**Link tags.** Every new place, person and event gets one. Its **name** is the post's title, and its **slug** is the prefix plus the post's URL. Example: the person at `/firstname-lastname/` gets the slug `person-firstname-lastname`. Any post that uses this tag then links to that profile automatically.
+**Link tags.** Every new place, person and event gets one. Its **name** is the post's title, and its **slug** is the prefix plus the post's URL. Example: the person at `/firstname-lastname/` gets the slug `person-firstname-lastname`. Any post that uses this tag then links to that profile automatically. **The profile itself carries its own link tag too** (as its last tag). That's what lets every page show its "Connected" places, people and events.
 
 **Internal tags** start with `#` and are never shown to visitors:
 - `#has-clips`: shows the headphones icon on the People page
@@ -298,7 +298,7 @@ Tags are what sort the site: they put a place in its area, an event in its secti
 - [ ] **Permission recorded** for every photo, scan and clip
 - [ ] **Preview** checked, on a phone too
 - [ ] **Publish only** (no email)
-- [ ] New place, person or event? Ask an Editor for its **link tag**. New place? Send the **pin number** to the website team
+- [ ] New place, person or event? Ask an Editor for its **link tag**, and add it to the post itself as its last tag. New place? Send the **pin number** to the website team
 
 ---
 

@@ -136,7 +136,7 @@ Every tag has a **name** (what visitors see, e.g. "West Fens") and a **slug** (t
    | Link to a person | `person-…` | → `person-` + the person's URL | Places, Events, Ephemera |
    | Link to an event | `issue-…` | → `issue-` + the event's URL | Places, People, Ephemera |
 
-3. **Link tags match profile addresses.** When a profile is created, its link tag is created with it: the person at `/firstname-lastname/` gets `person-firstname-lastname`. Anything tagged with it then shows a link to that profile, and the profile can list everything tagged with it ("Connected").
+3. **Link tags match profile addresses, and the profile carries its own.** When a profile is created, its link tag is created with it: the person at `/firstname-lastname/` gets `person-firstname-lastname`. The tag goes **on the profile itself** (as its last tag) and on every post that mentions that person. Each profile page then shows everything carrying its tag, and every post shows the profiles it mentions ("Connected"). Ghost's templates can't cut the prefix off a tag, so the profile carrying its own tag is how the theme finds it.
 4. **Internal tags (starting with `#`) switch behavior on and off.** Visitors never see them:
    - `#unlisted`: kept out of every list, URL still works (e.g. future AR tour stops)
    - `#has-clips`: shows the headphones icon on the People grid
@@ -208,8 +208,8 @@ Title          1965: Example event title
 URL            /1965-example-event/
 Excerpt        One sentence on what happened and why it mattered.
 Feature image  Lead photo (alt text: what the photo shows)
-Tags           Issue, Housing, 1960s, Example Corner, Firstname Lastname
-  (slugs)      issue, section-housing, decade-1960s, place-example-corner, person-firstname-lastname
+Tags           Issue, Housing, 1960s, Example Corner, Firstname Lastname, 1965: Example event title
+  (slugs)      issue, section-housing, decade-1960s, place-example-corner, person-firstname-lastname, issue-1965-example-event
 Body           Story → photo gallery → audio clip → details block
 ```
 
@@ -219,10 +219,10 @@ Title          Firstname Lastname
 URL            /firstname-lastname/
 Excerpt        19XX–19XX · Community organizer
 Feature image  Portrait (alt text)
-Tags           Person, Activists, 1960s, 1970s, Example Corner, #has-clips
-  (slugs)      person, group-activists, decade-1960s, decade-1970s, place-example-corner, hash-has-clips
+Tags           Person, Activists, 1960s, 1970s, Example Corner, #has-clips, Firstname Lastname
+  (slugs)      person, group-activists, decade-1960s, decade-1970s, place-example-corner, hash-has-clips, person-firstname-lastname
 Body           Bio → interview clips → details block
-Link tag       person-firstname-lastname (created with the profile, used on other posts)
+Link tag       person-firstname-lastname (created with the profile; on this post and on every post that mentions them)
 ```
 
 **Place**
@@ -231,10 +231,10 @@ Title          Example Corner
 URL            /example-corner/
 Excerpt        One line on this place and why it matters (shown in the map key).
 Feature image  Then/now photo
-Tags           Place, West Fens, #pin-3
-  (slugs)      place, area-west-fens, hash-pin-3
+Tags           Place, West Fens, #pin-3, Example Corner
+  (slugs)      place, area-west-fens, hash-pin-3, place-example-corner
 Body           Story → audio clip → details block (buildings standing today)
-Link tag       place-example-corner
+Link tag       place-example-corner (on this post and on every post that mentions it)
 ```
 
 **Ephemera item**
@@ -489,7 +489,13 @@ This draft sets the top-level structure. The next round adds:
   - **People:** category filters and the portrait grid, with the headphones icon for `#has-clips`.
   - **Ephemera:** item-type filters and the scrapbook.
   - Unlisted posts and empty categories are left out everywhere. The logo is bigger, and a "Local copy" tag shows only on the local site.
-- **Next:** the single post layouts (place, event, person, item) with "Connected" links, then the Events, About and Support pages.
+- **Post layouts built (12/11/2026):**
+  - **Place:** back link, title, map number and area, summary, photo, story.
+  - **Event:** sections and decade, plus Earlier / Later along the timeline.
+  - **Person:** portrait beside the name, years and role, categories.
+  - **Ephemera item:** the scan beside the text.
+  - **Connected:** every type ends with this, built from link tags: the profiles a post mentions plus the posts that mention it. To make this work, profiles now carry their own link tag (rule 3 in §2).
+- **Next:** the Events, About and Support pages, then real content.
 
 **Content workflow:** real content is sorted in a local folder next to the theme (never in git): `1-inbox` (drop anything) → `2-sorted/<type>/<item>/` (a filled-in `post.md` with the same fields as §2, plus its files) → `3-on-ghost`. Because every `post.md` uses the same fields, sorted items can later be uploaded to Ghost as drafts by a script.
 

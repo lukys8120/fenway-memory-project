@@ -297,10 +297,14 @@ def post(title, slug, html, tags=(), *, kind=None, page=False, status="published
     })
     if lexical:
         POSTS[-1]["lexical"] = lexical  # Ghost uses this instead of converting the HTML
+    if kind in LINK_PREFIX and link:
+        # Every place, person and event has a link tag, and carries it itself as well:
+        # one tag then connects both sides, and the theme can find the profile from the tag.
+        own = LINK_PREFIX[kind] + slug
+        tag(title, own)
+        tags = list(tags) + ([own] if own not in tags else [])
     for i, t in enumerate(tags):
         POSTS_TAGS.append({"id": oid(f"pt:{slug}:{t}"), "post_id": pid, "tag_id": oid("tag:" + t), "sort_order": i})
-    if kind in LINK_PREFIX and link:
-        tag(title, LINK_PREFIX[kind] + slug)
     return pid
 
 
@@ -540,8 +544,12 @@ def check():
             if first == "person" and x["custom_excerpt"] and " · " not in x["custom_excerpt"]:
                 errors.append(f"{x['slug']}: person excerpt must be 'years · role'")
             unlisted = any(tag_ids[pt["tag_id"]]["slug"] == "hash-unlisted" for pt in mine)
-            if first in LINK_PREFIX and not unlisted and LINK_PREFIX[first] + x["slug"] not in TAGS:
-                errors.append(f"{x['slug']}: missing link tag {LINK_PREFIX[first] + x['slug']}")
+            if first in LINK_PREFIX and not unlisted:
+                own = LINK_PREFIX[first] + x["slug"]
+                if own not in TAGS:
+                    errors.append(f"{x['slug']}: missing link tag {own}")
+                elif not any(tag_ids[pt["tag_id"]]["slug"] == own for pt in mine):
+                    errors.append(f"{x['slug']}: must carry its own link tag {own}")
         if x["custom_excerpt"] and len(x["custom_excerpt"]) > 300:
             errors.append(f"{x['slug']}: excerpt over 300 characters")
         bal = TagBalance()
