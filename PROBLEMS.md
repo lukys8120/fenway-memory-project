@@ -36,17 +36,21 @@
 | ID | Problem | Impact | Fix / workaround | Status | Where |
 |---|---|---|---|---|---|
 | P-16 | **Files uploaded to drafts**, or while the site is in private mode, can still be reached by their direct address | Uncleared material could leak | Only upload material whose consent is recorded | ⚠️ Accepted (rule) | Manual §12, Brief §4 |
-| P-17 | **Unlisted posts** stay in the sitemap and may show in Ghost's search | Hidden tour stops could be found | `#unlisted` hides them from lists in the theme; add a "noindex" setting; test that the direct link still works | 🔧 Planned (theme + test) | Brief §4 |
+| P-17 | **Unlisted posts** stay in the sitemap and may show in Ghost's search | Hidden tour stops could be found | `#unlisted` hides them from lists in the theme; add a "noindex" setting; test that the direct link still works. Confirmed 12/11/2026: until the theme filters it, the sample unlisted post still shows on the homepage | 🔧 Planned (theme + test) | Brief §4 |
 | P-18 | **This repo is public** | Names, contacts or media could be exposed | Privacy rules in the README; `.gitignore` blocks audio, video, scan masters and build output; sample content is invented | ✅ Fixed (rules) | README |
 
 ## Building and development
 
 | ID | Problem | Impact | Fix / workaround | Status | Where |
 |---|---|---|---|---|---|
-| P-19 | **Docker isn't installed** on the development laptop yet | No local Ghost to build the theme against | The compose setup and VS Code tasks are ready in the theme repo (12/11/2026). Remaining: install Docker Desktop (`brew install --cask docker`) and run the first start | 🔧 Planned | Structure §6 |
-| P-20 | The **sample content hasn't been imported** into a real Ghost yet | The import could fail or convert blocks differently | Built from Ghost's importer and editor source, and its self-checks pass. Import it as soon as the local Ghost runs, and fix `build.py` if needed | ❓ Open: test after P-19 | `dev/sample-content/` |
-| P-21 | **Styling hooks to confirm after the first import:** whether headings get ids (for styling the Details list), and whether the Donate button comes in as a button block | The theme may need another way to find these blocks | Check in the local Ghost; adjust the snippets or the theme | ❓ Open: test after P-20 | `dev/sample-content/README.md` |
+| P-19 | **Docker wasn't installed** on the development laptop | No local Ghost to build the theme against | Docker Desktop installed; the local Ghost 6 runs at `localhost:2368` with the theme mounted and rebuilding on save | ✅ Fixed (12/11/2026) | Structure §6 |
+| P-20 | The **sample content hadn't been imported** into a real Ghost | The import could fail or convert blocks differently | Imported into the local Ghost 6 with **0 problems**: 11 posts (first tag = type on all), 8 pages, 7 snippet drafts, all tags. Images, galleries, audio, the By the numbers block, quotes, lists and the button all came in as real editor blocks | ✅ Fixed (12/11/2026) | `dev/sample-content/` |
+| P-21 | **Styling hooks to confirm after the first import:** heading ids and the Donate button | The theme might need another way to find these blocks | Confirmed: Ghost gives headings ids (`id="details"`, `id="by-the-numbers"`…), so the theme can style the list after each heading; the Donate button imports as a real button block | ✅ Fixed (12/11/2026) | `dev/sample-content/README.md` |
 | P-22 | **Page addresses vs. clean section addresses:** pages called `people`, `places`… and `routes.yaml` addresses like `/people/` could clash | Wrong page shown at an address | Decide the routes when building the theme; rename page slugs if needed | ❓ Open | Structure §6 |
+| P-25 | **Ghost's zip importer stores each image and audio file twice** and may point posts at the `/content/files/…` copy, which Ghost doesn't resize | Sample images wouldn't get Ghost's smaller sizes | A loader script in the theme repo imports the sample content and points posts back at `/content/images/` and `/content/media/` | ✅ Fixed (workaround, 12/11/2026) | Theme repo, `dev/load-sample-content.py` |
+| P-26 | The **local Ghost crash-looped** at start: it tries to take ownership of the mounted theme folder (including `.git`), which macOS refuses | Ghost wouldn't start locally | Run Ghost as its own `node` user in the Docker setup | ✅ Fixed (12/11/2026) | Theme repo, `docker-compose.yml` |
+| P-27 | In development mode Ghost kept its **database inside the container**, so recreating it wiped the local content | Local content lost on restart | Database file moved into the saved Docker volume; checked that content survives a restart | ✅ Fixed (12/11/2026) | Theme repo, `docker-compose.yml` |
+| P-28 | Local sign-in asked for an **email code** (new-device check), but the local Ghost has no email | Couldn't sign in by script | Check switched off **for the local Ghost only**; the live site keeps it | ✅ Fixed (local only) | Theme repo, `docker-compose.yml` |
 
 ## Documentation
 
@@ -62,5 +66,5 @@
 Copy this row into the right section, give it the next free number, and update the status as it moves along (add the date when it's fixed):
 
 ```
-| P-25 | What's wrong | Who or what it affects | How it will be fixed | ❓ Open | Where it's documented |
+| P-29 | What's wrong | Who or what it affects | How it will be fixed | ❓ Open | Where it's documented |
 ```

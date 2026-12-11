@@ -514,7 +514,7 @@ This draft sets the top-level structure. The next round adds:
 4. Validate with `gscan`, then upload the zip to the live Ghost site (needs the Publisher plan or higher) with **private site mode** on: the whole site sits behind one password while the team enters and reviews real content.
 5. **Launch:** switch private site mode off.
 
-**Local development with Docker (to set up, developer only):** a private copy of Ghost on the developer's own laptop for building and testing the theme, without touching the live site. Editors and the content team never need this: they only use Ghost admin (see the ground rule).
+**Local development with Docker (running since 12/11/2026, developer only):** a private copy of Ghost on the developer's own laptop for building and testing the theme, without touching the live site. Editors and the content team never need this: they only use Ghost admin (see the ground rule).
 - **Ghost's official Docker image** (`ghost:6` on Docker Hub) in development mode. It uses a simple built-in database, so no separate database server is needed.
 - **A small `docker-compose.yml` in the theme repo** that starts Ghost at `http://localhost:2368` with our theme folder linked in. Edits to the theme show up locally; Source's own `pnpm dev` rebuilds the CSS as you save.
 - **Test content:** [`dev/sample-content/`](dev/sample-content/) builds an import zip with every post type, all pages and tags, placeholder images and test audio, all invented. Import it into the local Ghost so the theme is always tested against the same, correctly structured content.

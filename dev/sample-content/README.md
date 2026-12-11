@@ -70,9 +70,15 @@ python3 dev/sample-content/build.py
 - **Clips** are audio blocks followed by an italic caption line: *speaker · recorded year · length*.
 - **Transcriptions** ("Text on the item") are a quote block.
 
-## Not tested yet
+## Tested
 
-This file was built from Ghost's own importer and editor source code, but it hasn't been imported into a running Ghost yet, because there's no local Ghost until Docker is set up. See [`PROBLEMS.md`](../../PROBLEMS.md) (P-20, P-21). If the import complains, fix `build.py` and log what happened there.
+Imported into a local Ghost 6 on 12/11/2026 with **0 problems**:
+- **Posts:** all 11 posts, each with the type as its first tag; Person One is Featured.
+- **Pages:** all 8 pages, plus the 7 snippet drafts.
+- **Blocks:** images, galleries, audio, the By the numbers block, quotes, lists and the Donate button all came in as real editor blocks.
+- **Headings** get ids (e.g. `id="details"`), which the theme uses to style the lists after them.
+
+**One Ghost quirk:** its zip importer stores each image and audio file twice and may point posts at the `/content/files/…` copy, which Ghost doesn't resize. For the local Ghost, the theme repo has a one-step loader that imports this zip and fixes those paths (see [`PROBLEMS.md`](../../PROBLEMS.md), P-25). If you import by hand in Ghost admin, the images still show; they just aren't resized.
 
 ## Changing the sample content
 
