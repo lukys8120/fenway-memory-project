@@ -59,9 +59,9 @@ Which content types appear on which page. ● = always, ○ = optional, ⚙ = au
 | Content | Type | Required | Length / format | Where it goes in Ghost | Provided by |
 |---|---|---|---|---|---|
 | Hero image or video | Photo / Video | ● | One strong landscape image, or a short Vimeo video | *Homepage* page → feature image (or video in its body) | Content |
-| Mission | Short text | ● | 1–2 sentences | *Homepage* page → first paragraph | Content |
+| Mission | Short text | ● | 1–2 sentences (max 300 characters) | *Homepage* page → **excerpt** (Page settings) | Content |
 | Project overview | Long text | ● | 2–4 sentences | *Homepage* page → body | Content |
-| Pull quote | Short text | ○ | One line from an interview + who said it | *Homepage* page → quote block | Content |
+| Pull quote | Short text | ○ | One line from an interview + who said it | *Homepage* page → a quote in the **second quote style** (click the quote button twice) | Content |
 | Four doors (Places, Issues, People, Ephemera) | Photo + short text | ● | One image and one line each | Each section page's feature image and excerpt | Content |
 | Featured voice | Automatic | ● | Name, portrait and "years · role" of one person, linking to their clips | Mark one person post as *Featured* | Auto (Content picks) |
 | Next event | Short text | ○ | "Date · Event · Venue" | Events page → excerpt | Content |

@@ -72,6 +72,7 @@
 
 **Adding blocks to the body.** On an empty line, click the **+** or type **/**, then choose:
 - *Image*, *Gallery* (up to 9 images side by side), *Audio* (an MP3 clip), *File* (a PDF), *Button*, *Divider*.
+- **Quotes:** select a line and click the quote button **once** for a normal quote (thin green line, e.g. for "Text on the item"), or **twice** for the big **pull quote** (large green quote mark, capital letters). Use the pull quote for one memorable line from an interview.
 - **Snippets** appear in the same list. Type `/FMP` to see ours.
 - **Video:** paste a Vimeo link on an empty line and press Enter. It turns into a player.
 
@@ -238,7 +239,7 @@ Tags are what sort the site: they put a place in its area, an event in its secti
 
 | Page | What you can change |
 |---|---|
-| **Homepage** | Feature image = the big image at the top. First paragraph = the mission. Then the overview and an optional quote |
+| **Homepage** | **Excerpt** (Page settings) = the mission line at the top (1–2 sentences). **Feature image** = the big image. **Text** = the project overview, plus an optional pull quote (quote button clicked twice). Everything else on the homepage fills itself in: the four doors from the section pages, the Featured person, the next event from the Events page |
 | **Places, Issues, People, Ephemera** | The intro text. The **feature image** and **excerpt** of each of these pages are also its "door" on the homepage |
 | **Places** | The **feature image is the map**. To update the map, replace the feature image with the new version and keep the credit caption |
 | **Events** | The list of events (see below) |

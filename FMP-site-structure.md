@@ -312,7 +312,7 @@ A clip that fits more than one page can be added to each of them. Track them in 
 - **Purpose:** explain the project in seconds and send people into one of the four sections.
 - **Layout:** hero (photo/video, name, one-line mission) → mission and key facts → four big cards (Places / Issues / People / Ephemera) → featured story + next event → support banner.
 - **Built with:** a homepage template that takes **all its text and images from Ghost**, so nothing on the homepage needs code to change:
-  - **Hero image, mission and overview:** a Ghost page called *Homepage* (its feature image and text).
+  - **Mission:** the *Homepage* page's excerpt. **Hero image and overview:** its feature image and text; a quote in the editor's second quote style becomes the pull quote.
   - **The four doors:** the Places, Issues, People and Ephemera pages (each page's feature image and excerpt).
   - **Featured voice:** whichever person post is marked *Featured*.
   - **Next event:** the excerpt of the Events page.
@@ -482,7 +482,8 @@ This draft sets the top-level structure. The next round adds:
 - **Snippet blocks:** the details lists, the By the numbers row, the quote styles, clips and buttons are styled.
 - **Ghost settings, not code:** author, date and share line, and "Read more", are switched off with normal settings.
 - **Checked:** Ghost's theme checker passes; no script errors; checked on desktop and phone.
-- **Next:** the homepage, then the section pages (Places map and key, Issues timeline, People grid, Ephemera scrapbook) and the "Connected" links.
+- **Homepage built (12/11/2026),** as in the wireframe: mission, hero image with the project text and pull quote, the four doors, featured voice, next event, support line. Every part comes from Ghost content and is left out when its content is missing. Checked on desktop and phone.
+- **Next:** the section pages (Places map and key, Issues timeline, People grid, Ephemera scrapbook) and the "Connected" links.
 
 **Content workflow:** real content is sorted in a local folder next to the theme (never in git): `1-inbox` (drop anything) → `2-sorted/<type>/<item>/` (a filled-in `post.md` with the same fields as §2, plus its files) → `3-on-ghost`. Because every `post.md` uses the same fields, sorted items can later be uploaded to Ghost as drafts by a script.
 

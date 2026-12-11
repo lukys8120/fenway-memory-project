@@ -198,6 +198,19 @@ SENTENCES = [
 ]
 
 
+def lexical_page(paragraphs, pull_quote):
+    """Ghost's own editor format (Lexical) for a page with paragraphs and a pull quote.
+    Needed because Ghost's HTML importer always turns quotes into the normal style;
+    the editor's second quote style (the FMP pull quote) is an "aside" node."""
+    def block(kind, words):
+        return {"children": [{"detail": 0, "format": 0, "mode": "normal", "style": "", "text": words,
+                              "type": "extended-text", "version": 1}],
+                "direction": None, "format": "", "indent": 0, "type": kind, "version": 1}
+    children = [block("paragraph", t) for t in paragraphs] + [block("aside", pull_quote)]
+    return json.dumps({"root": {"children": children, "direction": None, "format": "", "indent": 0,
+                                "type": "root", "version": 1}})
+
+
 def text(words, seed=0):
     """Placeholder paragraphs of roughly the given length."""
     paras, para, count, i = [], [], 0, seed
@@ -270,7 +283,7 @@ LINK_PREFIX = {"place": "place-", "person": "person-", "issue": "issue-"}
 
 def post(title, slug, html, tags=(), *, kind=None, page=False, status="published",
          excerpt=None, image_url=None, image_alt=None, image_caption=None,
-         featured=False, link=True, order=0):
+         featured=False, link=True, order=0, lexical=None):
     """Add a post or page. For place/person/issue posts, also create the link tag."""
     pid = oid("post:" + slug)
     POSTS.append({
@@ -282,6 +295,8 @@ def post(title, slug, html, tags=(), *, kind=None, page=False, status="published
         "published_at": f"2026-12-01T12:{order:02d}:00.000Z" if status == "published" else None,
         "created_at": DATE, "updated_at": DATE,
     })
+    if lexical:
+        POSTS[-1]["lexical"] = lexical  # Ghost uses this instead of converting the HTML
     for i, t in enumerate(tags):
         POSTS_TAGS.append({"id": oid(f"pt:{slug}:{t}"), "post_id": pid, "tag_id": oid("tag:" + t), "sort_order": i})
     if kind in LINK_PREFIX and link:
@@ -393,11 +408,15 @@ post("Sample newspaper clipping", "sample-newspaper-clipping",
 
 # ---------------------------------------------------------------------- pages
 
+# Homepage: the excerpt is the mission line; the text is the overview; a quote in the
+# editor's second quote style (kg-blockquote-alt) becomes the pull quote.
+HOME_OVERVIEW = "Sample overview: oral histories, photographs and records of the neighborhood, gathered with residents and organized by place, by moment, by person, and in a scrapbook of things people kept."
+HOME_QUOTE = "A sample line from one of the interviews goes here. — Sample Person One"
 post("Homepage", "homepage",
-     p("Sample mission: one or two sentences on why the project exists, whose stories it keeps, and who it is for.")
-     + p("Sample overview: oral histories, photographs and records of the neighborhood, gathered with residents and organized by place, by moment, by person, and in a scrapbook of things people kept.")
-     + "<blockquote>A sample line from one of the interviews goes here. — Sample Person One</blockquote>",
-     page=True, image_url=image("hero.jpg", 2400, 1350, "Homepage hero image"), image_alt="Sample hero image", order=20)
+     p(HOME_OVERVIEW) + f'<blockquote class="kg-blockquote-alt">{HOME_QUOTE}</blockquote>',
+     lexical=lexical_page([HOME_OVERVIEW], HOME_QUOTE),
+     page=True, excerpt="Sample mission: one or two sentences on why the project exists, whose stories it keeps, and who it is for.",
+     image_url=image("hero.jpg", 2400, 1350, "Homepage hero image"), image_alt="Sample hero image", order=20)
 
 post("Places", "places",
      p("Sample intro: the neighborhood, place by place. Find a number on the map, then read its story below."),

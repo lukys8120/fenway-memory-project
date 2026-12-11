@@ -52,7 +52,7 @@ python3 dev/sample-content/build.py
 | Sample block party flyer | Ephemera: Flyer, 1970s | Scan, transcription, back page, details |
 | Sample newspaper clipping | Ephemera: Clipping, 1960s | A landscape scan, a link to an event |
 
-**Pages (8):** Homepage, Places (feature image = the sample map with pins 1–3), Issues, People, Ephemera, Events (its excerpt = the homepage's "Next event"), About, Support us. The section pages' feature images and excerpts are the homepage doors.
+**Pages (8):** Homepage (its excerpt is the mission line; stored in Ghost's own editor format so its pull quote survives the import, see PROBLEMS P-29), Places (feature image = the sample map with pins 1–3), Issues, People, Ephemera, Events (its excerpt = the homepage's "Next event"), About, Support us. The section pages' feature images and excerpts are the homepage doors.
 
 **Snippet sources (7 draft pages):** `FMP · New place`, `New event`, `New person`, `New item`, `By the numbers`, `Details`, `Clip`.
 

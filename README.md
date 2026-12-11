@@ -63,7 +63,8 @@ Look: minimalist and editorial (modeled on the La MaMa archive site), white page
 - [ ] Work through the open items in `PROBLEMS.md`
 - [x] Theme, first design pass: FMP header with the ☰ menu, footer, Archivo font, colors, uppercase titles and labels, and styling for the snippet blocks (details, By the numbers, quotes, clips, buttons) (12/11/2026)
 - [x] Local content folder for sorting real content before it goes into Ghost (not in git), with a `post.md` template per content type (12/11/2026)
-- [ ] Theme, next: homepage (mission, four doors, featured voice, next event), then the Places map and key, the Issues timeline, the People grid and the Ephemera scrapbook
+- [x] Theme: homepage as in the wireframe (mission, hero, the project, four doors, featured voice, next event, support), all filled from Ghost content (12/11/2026)
+- [ ] Theme, next: the Places map and key, the Issues timeline, the People grid, the Ephemera scrapbook, and "Connected" links
 - [ ] Build the theme (in the private theme repo, starting from Ghost's official [Source](https://github.com/TryGhost/Source) theme)
 
 ## Note on privacy
