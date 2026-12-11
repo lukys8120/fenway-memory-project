@@ -437,6 +437,7 @@ Not a priority right now. Ghost has a built-in search pop-up that can be switche
 - **Search** is parked.
 - **Issues sections** each have their own overview text, shown above the filtered timeline.
 - **Ephemera** is a fourth content section: a digital scrapbook of scans, one Ghost post per item.
+- **Essays** (first approach, to confirm with the content team): an essay about a moment in the neighborhood's history becomes the **story of an Issues event**. Its images can also become Ephemera items, linked to the event.
 - **Map (v1)** is a static image with numbered, non-clickable pins, plus a numbered key grouped by area with a summary for each area and place. Interactive map later.
 - **Look:** minimalist, La MaMa-style, with logo green `#3EA547` as an accent only (see Look and feel).
 - **Editor-first:** everything is added and updated in the Ghost editor (posts, pages, tags, snippets, settings). No code or data files for editors. Instructions in `MANUAL.md`.
@@ -495,7 +496,8 @@ This draft sets the top-level structure. The next round adds:
   - **Person:** portrait beside the name, years and role, categories.
   - **Ephemera item:** the scan beside the text.
   - **Connected:** every type ends with this, built from link tags: the profiles a post mentions plus the posts that mention it. To make this work, profiles now carry their own link tag (rule 3 in §2).
-- **Next:** the Events, About and Support pages, then real content.
+- **First real content (12/11/2026, local only, consent pending):** 11 drafts from the first two documents. Each was sorted into the local content folder as a `post.md` and loaded with a new script that creates the posts in the local Ghost (images uploaded, tags built from the fields). Every Connected link and list worked with real content.
+- **Next:** the Events, About and Support pages; a review of the drafts with the content team.
 
 **Content workflow:** real content is sorted in a local folder next to the theme (never in git): `1-inbox` (drop anything) → `2-sorted/<type>/<item>/` (a filled-in `post.md` with the same fields as §2, plus its files) → `3-on-ghost`. Because every `post.md` uses the same fields, sorted items can later be uploaded to Ghost as drafts by a script.
 

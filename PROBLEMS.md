@@ -30,6 +30,9 @@
 | P-13 | The homepage can't reliably **play the featured person's clip** | Fragile code if forced | The Featured voice shows name, portrait and "years · role", and links to their clips | ✅ Fixed | Content by page (Home) |
 | P-14 | **Map pins aren't data:** a new place means updating the map image outside Ghost | Adding a place takes two people | Pin number stored as a `#pin-N` tag; the map design file is kept; the website team updates the image. Interactive map later | ⚠️ Accepted for v1 | Structure §3 (Places) |
 | P-15 | **Content lengths and "minimum to publish"** not agreed | Posts may be inconsistent | Confirm the suggested lengths and minimums with the content team | ❓ Open | Content by page |
+| P-31 | **Interview material includes sensitive passages:** personal health and grief details about private people, pseudonymous interviewees, and a historically significant but sensitive part of the Fens' history that one interviewee hesitated to discuss on record | Publishing without care could harm people or break trust | Left out of the first drafts. The content team decides with the interviewees (or their releases) what can be told, and how | ❓ Open | Content by page; consent rules |
+| P-32 | **Newspaper scans** (community and city papers, 1970s–80s) are someone else's published material | Can't go on the live site without permission | Local drafts only for now. Ask each paper or rights holder; credit them on every item | ❓ Open | Ephemera drafts |
+| P-33 | **Real areas and categories aren't set yet:** the first drafts needed one, so they added a "Back Bay Fens" area and a "Gardeners" People category as working choices | Tags could multiply or clash with the final list | Confirm or rename them when the content team settles the master tag list | ❓ Open | Structure §5 (Q1, Q6) |
 
 ## Media and privacy
 
@@ -68,5 +71,5 @@
 Copy this row into the right section, give it the next free number, and update the status as it moves along (add the date when it's fixed):
 
 ```
-| P-31 | What's wrong | Who or what it affects | How it will be fixed | ❓ Open | Where it's documented |
+| P-34 | What's wrong | Who or what it affects | How it will be fixed | ❓ Open | Where it's documented |
 ```
