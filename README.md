@@ -57,9 +57,10 @@ Look: minimalist and editorial (modeled on the La MaMa archive site), white page
 - [ ] Build the media and clip inventory
 - [ ] Pick a Ghost plan (Publisher or higher needed for a custom theme) and set up the account
 - [x] Build sample content for development (`dev/sample-content/`)
-- [ ] Set up Docker for local theme development (developer only; see `FMP-site-structure.md` §6), then test the sample import
+- [x] Set up the theme repo (private, separate from this one): Source's code, theme renamed to `fmp`, Docker setup, VS Code workspace and tasks (12/11/2026)
+- [ ] Install Docker Desktop on the development laptop, start the local Ghost and test the sample import
 - [ ] Work through the open items in `PROBLEMS.md`
-- [ ] Build the theme (starting from a fork of Ghost's official [Source](https://github.com/TryGhost/Source) theme)
+- [ ] Build the theme (in the private theme repo, starting from Ghost's official [Source](https://github.com/TryGhost/Source) theme)
 
 ## Note on privacy
 

@@ -43,7 +43,7 @@
 
 | ID | Problem | Impact | Fix / workaround | Status | Where |
 |---|---|---|---|---|---|
-| P-19 | **Docker isn't installed** on the development laptop yet | No local Ghost to build the theme against | Install Docker Desktop and add the compose setup | 🔧 Planned | Structure §6 |
+| P-19 | **Docker isn't installed** on the development laptop yet | No local Ghost to build the theme against | The compose setup and VS Code tasks are ready in the theme repo (12/11/2026). Remaining: install Docker Desktop (`brew install --cask docker`) and run the first start | 🔧 Planned | Structure §6 |
 | P-20 | The **sample content hasn't been imported** into a real Ghost yet | The import could fail or convert blocks differently | Built from Ghost's importer and editor source, and its self-checks pass. Import it as soon as the local Ghost runs, and fix `build.py` if needed | ❓ Open: test after P-19 | `dev/sample-content/` |
 | P-21 | **Styling hooks to confirm after the first import:** whether headings get ids (for styling the Details list), and whether the Donate button comes in as a button block | The theme may need another way to find these blocks | Check in the local Ghost; adjust the snippets or the theme | ❓ Open: test after P-20 | `dev/sample-content/README.md` |
 | P-22 | **Page addresses vs. clean section addresses:** pages called `people`, `places`… and `routes.yaml` addresses like `/people/` could clash | Wrong page shown at an address | Decide the routes when building the theme; rename page slugs if needed | ❓ Open | Structure §6 |

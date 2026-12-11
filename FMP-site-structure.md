@@ -469,6 +469,13 @@ This draft sets the top-level structure. The next round adds:
 
 **Base:** a fork of Ghost's official [Source](https://github.com/TryGhost/Source) theme (MIT license, Ghost 6.x ready). The goal is a site that looks like `FMP-wireframe.html`.
 
+**Where the code lives (set up 12/11/2026):** a separate **private** GitHub repo. GitHub doesn't allow private forks of public repos, so it holds a copy of Source's code with a fetch-only link back to Source for future updates. Progress is documented here, in this repo.
+- The theme is renamed **`fmp`**, so it can't clash with Ghost's built-in Source theme when uploaded.
+- FMP's own styles live in their own folder (starting with the wireframe's colors and font) and are imported at the top of Source's stylesheet.
+- The Docker setup (`docker-compose.yml`) runs Ghost 6 locally plus a Node container that rebuilds the theme on save, so Node isn't needed on the laptop.
+- A VS Code workspace opens the theme next to these planning docs, with one-click tasks: start/stop Ghost, logs, theme check, upload zip, sample content.
+- The placeholder map (Fenway Development Tracker, Fenway Quality of Life Alliance, used with permission) is kept there for the Places page.
+
 **What a Ghost theme is written in:** Handlebars templates (`.hbs`, which are HTML with `{{placeholders}}` that Ghost fills with content), CSS, and a little JavaScript. The wireframe is already HTML, CSS and JavaScript, so most of it ports straight across. Source's own tools package the theme into a zip, which is uploaded in Ghost admin (Settings → Design). Source also includes `CLAUDE.md` / `AGENTS.md` instructions for AI coding agents.
 
 **Keep from Source (the plumbing):**
