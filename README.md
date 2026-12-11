@@ -12,6 +12,7 @@ Planning material for the **Fenway Memory Project (FMP)** website: an oral-histo
 |---|---|
 | [`FMP-wireframe.html`](FMP-wireframe.html) | Clickable wireframe of the whole site. Open it in any browser |
 | [`FMP-content-by-page.md`](FMP-content-by-page.md) | What content goes on each page: every piece, its type, suggested length, where it goes in Ghost, and who provides it |
+| [`RESOURCES.md`](RESOURCES.md) | Data, maps and research for content: Boston Planning Department research tools, map and census sources |
 | [`PROBLEMS.md`](PROBLEMS.md) | Running log of known problems and limits, how each will be fixed, and their status |
 | [`dev/sample-content/`](dev/sample-content/) | Developer only: a script that builds invented sample content (every post type, pages, tags) to import into a local Ghost for building the theme |
 | [`MANUAL.md`](MANUAL.md) | Step-by-step manual for editors: adding people, events, places and scans, snippets, tags, updating pages. No technical knowledge needed |
@@ -60,6 +61,9 @@ Look: minimalist and editorial (modeled on the La MaMa archive site), white page
 - [x] Set up the theme repo (private, separate from this one): Source's code, theme renamed to `fmp`, Docker setup, VS Code workspace and tasks (12/11/2026)
 - [x] Local Ghost running (Docker): theme passes Ghost's check (compatible with Ghost 6.x), sample content imported with 0 problems (12/11/2026)
 - [ ] Work through the open items in `PROBLEMS.md`
+- [x] Theme, first design pass: FMP header with the ☰ menu, footer, Archivo font, colors, uppercase titles and labels, and styling for the snippet blocks (details, By the numbers, quotes, clips, buttons) (12/11/2026)
+- [x] Local content folder for sorting real content before it goes into Ghost (not in git), with a `post.md` template per content type (12/11/2026)
+- [ ] Theme, next: homepage (mission, four doors, featured voice, next event), then the Places map and key, the Issues timeline, the People grid and the Ephemera scrapbook
 - [ ] Build the theme (in the private theme repo, starting from Ghost's official [Source](https://github.com/TryGhost/Source) theme)
 
 ## Note on privacy

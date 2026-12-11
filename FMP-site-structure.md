@@ -476,6 +476,16 @@ This draft sets the top-level structure. The next round adds:
 - A VS Code workspace opens the theme next to these planning docs, with one-click tasks: start/stop Ghost, logs, theme check, upload zip, sample content.
 - The placeholder map (Fenway Development Tracker, Fenway Quality of Life Alliance, used with permission) is kept there for the Places page.
 
+**Progress (12/11/2026):** first design pass done.
+- **Header:** the green logo block and the ☰ menu (big main links, small secondary links, "Support us" in green) on every screen size.
+- **Look:** a quiet footer, Archivo, the wireframe's colors, uppercase titles and section labels.
+- **Snippet blocks:** the details lists, the By the numbers row, the quote styles, clips and buttons are styled.
+- **Ghost settings, not code:** author, date and share line, and "Read more", are switched off with normal settings.
+- **Checked:** Ghost's theme checker passes; no script errors; checked on desktop and phone.
+- **Next:** the homepage, then the section pages (Places map and key, Issues timeline, People grid, Ephemera scrapbook) and the "Connected" links.
+
+**Content workflow:** real content is sorted in a local folder next to the theme (never in git): `1-inbox` (drop anything) → `2-sorted/<type>/<item>/` (a filled-in `post.md` with the same fields as §2, plus its files) → `3-on-ghost`. Because every `post.md` uses the same fields, sorted items can later be uploaded to Ghost as drafts by a script.
+
 **What a Ghost theme is written in:** Handlebars templates (`.hbs`, which are HTML with `{{placeholders}}` that Ghost fills with content), CSS, and a little JavaScript. The wireframe is already HTML, CSS and JavaScript, so most of it ports straight across. Source's own tools package the theme into a zip, which is uploaded in Ghost admin (Settings → Design). Source also includes `CLAUDE.md` / `AGENTS.md` instructions for AI coding agents.
 
 **Keep from Source (the plumbing):**
