@@ -52,6 +52,7 @@
 | P-27 | In development mode Ghost kept its **database inside the container**, so recreating it wiped the local content | Local content lost on restart | Database file moved into the saved Docker volume; checked that content survives a restart | ✅ Fixed (12/11/2026) | Theme repo, `docker-compose.yml` |
 | P-28 | Local sign-in asked for an **email code** (new-device check), but the local Ghost has no email | Couldn't sign in by script | Check switched off **for the local Ghost only**; the live site keeps it | ✅ Fixed (local only) | Theme repo, `docker-compose.yml` |
 | P-29 | Ghost's HTML importer turns **every quote into the normal style**, so imported content can't contain the pull quote (the editor's second quote style) | Imported homepage text lost its pull quote | The sample content stores the Homepage page in Ghost's own editor format (Lexical), where the pull quote survives. Editors aren't affected: in the editor it's just the quote button clicked twice | ✅ Fixed (workaround, 12/11/2026) | `dev/sample-content/build.py` |
+| P-30 | Ghost 6 lists (`{{#get}}`) show **at most 100 posts** each ("all" isn't supported) | A section with more than 100 places, events, people or items would cut off | 100 per list is plenty for now. If a section grows past it, add paging or split the list (e.g. by decade or area) | ⚠️ Accepted (watch) | Theme repo, `partials/fmp/` |
 
 ## Documentation
 
@@ -67,5 +68,5 @@
 Copy this row into the right section, give it the next free number, and update the status as it moves along (add the date when it's fixed):
 
 ```
-| P-30 | What's wrong | Who or what it affects | How it will be fixed | ❓ Open | Where it's documented |
+| P-31 | What's wrong | Who or what it affects | How it will be fixed | ❓ Open | Where it's documented |
 ```

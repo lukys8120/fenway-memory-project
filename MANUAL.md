@@ -251,6 +251,8 @@ Tags are what sort the site: they put a place in its area, an event in its secti
 2. Remove events that have passed.
 3. In Page settings, update the **excerpt** to the next event (*Date · Event · Venue*). That's the "Next event" line on the homepage.
 
+**Lists fill themselves in.** You never edit the map key, the timeline, the People grid or the scrapbook directly. A post shows up in the right place as soon as it's published with the right tags, and a filter (e.g. "Artists") appears once at least one published post uses that tag. Posts tagged `#unlisted` never appear in these lists.
+
 **Featured voice on the homepage:** open a person post → Post settings → turn on **Feature this post**. Turn it off on the previous one, so only one person is featured.
 
 **Menu, footer and social links** (Administrators): Settings → Navigation. *Primary* = the main menu links, *Secondary* = the smaller links.

@@ -483,7 +483,13 @@ This draft sets the top-level structure. The next round adds:
 - **Ghost settings, not code:** author, date and share line, and "Read more", are switched off with normal settings.
 - **Checked:** Ghost's theme checker passes; no script errors; checked on desktop and phone.
 - **Homepage built (12/11/2026),** as in the wireframe: mission, hero image with the project text and pull quote, the four doors, featured voice, next event, support line. Every part comes from Ghost content and is left out when its content is missing. Checked on desktop and phone.
-- **Next:** the section pages (Places map and key, Issues timeline, People grid, Ephemera scrapbook) and the "Connected" links.
+- **Section pages built (12/11/2026):**
+  - **Places:** the map (the page's feature image) and the numbered key, one column per area. Each area's description is its summary, and each place shows its `#pin` number and excerpt, in pin order.
+  - **Issues:** section filters and the timeline in year order. Each section has its own page with its overview (the tag description) and only its events.
+  - **People:** category filters and the portrait grid, with the headphones icon for `#has-clips`.
+  - **Ephemera:** item-type filters and the scrapbook.
+  - Unlisted posts and empty categories are left out everywhere. The logo is bigger, and a "Local copy" tag shows only on the local site.
+- **Next:** the single post layouts (place, event, person, item) with "Connected" links, then the Events, About and Support pages.
 
 **Content workflow:** real content is sorted in a local folder next to the theme (never in git): `1-inbox` (drop anything) → `2-sorted/<type>/<item>/` (a filled-in `post.md` with the same fields as §2, plus its files) → `3-on-ghost`. Because every `post.md` uses the same fields, sorted items can later be uploaded to Ghost as drafts by a script.
 
